@@ -1,0 +1,631 @@
+/* Cores do Bazar da Pri */
+:root {
+  --fundo: #fffaf5;
+  --branco: #ffffff;
+  --rosa: #f3e1e4;
+  --rosa-claro: #f8eff1;
+  --borda: #ecdde0;
+  --borda-campo: #cdb2bc;
+  --texto: #432d33;
+  --texto-suave: #69515a;
+  --vinho: #763e51;
+  --vinho-escuro: #5c2f40;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+h1,
+h2 {
+  font-family: Georgia, serif;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 1.5rem;
+}
+
+a {
+  color: var(--vinho-escuro);
+  text-underline-offset: 3px;
+}
+
+:where(a, button, input, select, summary):focus-visible {
+  outline: 2px solid var(--vinho);
+  outline-offset: 3px;
+}
+
+/* Cabeçalho e área principal */
+header {
+  padding: 42px 20px;
+  background: var(--rosa);
+  text-align: center;
+}
+
+header p {
+  margin: 0 0 8px;
+  color: var(--texto-suave);
+  font-size: 0.78rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  font-weight: normal;
+}
+
+header>a {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 8px 16px;
+  border: 1px solid var(--borda-campo);
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+header>a:hover {
+  background: var(--rosa-claro);
+}
+
+main {
+  width: min(calc(100% - 32px), 960px);
+  margin: 32px auto;
+}
+
+/* Filtros */
+.filtros {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: min(100%, 340px);
+  margin: 0 0 24px;
+  padding: 12px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: var(--branco);
+}
+
+.filtros label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  color: var(--vinho-escuro);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.filtros select {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid var(--borda-campo);
+  border-radius: 8px;
+  background: var(--fundo);
+  color: var(--texto);
+  font: inherit;
+  font-weight: 400;
+}
+
+/* Vitrine e cartões */
+#vitrine {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+  grid-auto-rows: 1fr;
+  gap: 16px;
+}
+
+#vitrine:not(:has(article)) {
+  display: block;
+  color: var(--texto-suave);
+}
+
+#vitrine article {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  background: var(--branco);
+  overflow-wrap: anywhere;
+}
+
+#vitrine .foto-peca {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  background: var(--rosa-claro);
+  object-fit: contain;
+}
+
+#vitrine article h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+#vitrine article p {
+  margin: 0 0 10px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+#vitrine article p:last-of-type {
+  margin-bottom: 14px;
+  color: var(--texto);
+  font-weight: 700;
+}
+
+/* Botões da vitrine, carrinho, rodapé e painel */
+#vitrine .botao-whatsapp,
+.carrinho button,
+.rodape-whatsapp,
+form[action^="/painel/"] button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid var(--vinho);
+  border-radius: 8px;
+  background: var(--vinho);
+  color: var(--branco);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#vitrine .botao-whatsapp {
+  width: 100%;
+  margin-top: auto;
+}
+
+#vitrine .botao-whatsapp:hover,
+#carrinho-enviar:hover,
+.rodape-whatsapp:hover,
+form[action="/painel/entrar"] button:hover,
+form[action="/painel/cadastrar"] button:hover {
+  border-color: var(--vinho-escuro);
+  background: var(--vinho-escuro);
+}
+
+#vitrine .botao-whatsapp:disabled,
+#carrinho-enviar:disabled {
+  border-color: var(--rosa);
+  background: var(--rosa-claro);
+  color: var(--texto-suave);
+  cursor: default;
+}
+
+/* Carrinho */
+.carrinho {
+  width: min(100%, 420px);
+  margin: 24px 0 0 auto;
+  padding: 16px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: var(--branco);
+}
+
+.carrinho summary {
+  min-height: 28px;
+  color: var(--vinho-escuro);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.carrinho[open] summary {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--borda);
+}
+
+#carrinho-aviso {
+  color: var(--texto-suave);
+  font-size: 0.88rem;
+}
+
+#carrinho-aviso:empty {
+  display: none;
+}
+
+#carrinho-itens {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+#carrinho-itens li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--borda);
+  font-size: 0.9rem;
+}
+
+#carrinho-enviar {
+  width: 100%;
+}
+
+/* Rodapé de contato */
+footer {
+  margin-top: auto;
+  padding: 28px 16px;
+  background: var(--rosa);
+  text-align: center;
+}
+
+.rodape-contato h2 {
+  margin-bottom: 8px;
+}
+
+.rodape-contato>p {
+  max-width: 520px;
+  margin: 0 auto 14px;
+}
+
+.dados-contato {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 24px;
+  margin: 0 auto 16px;
+  font-size: 0.9rem;
+  font-style: normal;
+}
+
+.dados-contato p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Login e painel da Pri */
+main:has(form[action="/painel/entrar"]) {
+  width: min(calc(100% - 32px), 420px);
+}
+
+main:has(form[action="/painel/cadastrar"]) {
+  width: min(calc(100% - 32px), 760px);
+}
+
+main:has(form[action="/painel/cadastrar"]) h2 {
+  margin-top: 24px;
+}
+
+main>[role="status"]:empty {
+  display: none;
+}
+
+form[action="/painel/entrar"],
+form[action="/painel/cadastrar"] {
+  display: grid;
+  gap: 16px;
+  padding: clamp(16px, 4vw, 28px);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  background: var(--branco);
+}
+
+form[action="/painel/entrar"] p,
+form[action="/painel/cadastrar"] p {
+  min-width: 0;
+  margin: 0;
+}
+
+form[action^="/painel/"] label {
+  display: block;
+  font-weight: 600;
+}
+
+form[action^="/painel/"] input:not([type="hidden"]) {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 9px 12px;
+  border: 1px solid var(--borda-campo);
+  border-radius: 8px;
+  background: var(--fundo);
+  color: var(--texto);
+  font: inherit;
+  font-weight: 400;
+}
+
+form[action^="/painel/"] input[type="file"]::file-selector-button {
+  margin-right: 8px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--rosa);
+  color: var(--vinho-escuro);
+  font: inherit;
+  cursor: pointer;
+}
+
+main:has(form[action="/painel/cadastrar"])>ul {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+main:has(form[action="/painel/cadastrar"])>ul>li {
+  padding: 14px 16px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: var(--branco);
+  overflow-wrap: anywhere;
+}
+
+form[action="/painel/remover"] {
+  margin-top: 8px;
+}
+
+form[action="/painel/sair"] button,
+form[action="/painel/remover"] button,
+#carrinho-itens button {
+  background: var(--branco);
+  color: var(--vinho);
+}
+
+form[action="/painel/sair"] button:hover,
+form[action="/painel/remover"] button:hover,
+#carrinho-itens button:hover {
+  background: var(--rosa-claro);
+}
+
+/* Adaptação ao tamanho da tela */
+@media (min-width: 600px) {
+  form[action="/painel/cadastrar"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  form[action="/painel/cadastrar"] p:last-of-type,
+  form[action="/painel/cadastrar"]>button {
+    grid-column: 1 / -1;
+  }
+
+  form[action="/painel/cadastrar"]>button {
+    justify-self: start;
+  }
+}
+
+@media (min-width: 720px) {
+  main:has(> .filtros) {
+    display: grid;
+    width: 100%;
+    padding-inline: 24px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 960px) minmax(0, 1fr);
+    row-gap: 28px;
+    align-items: center;
+  }
+
+  main:has(> .filtros)>h2 {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: start;
+    margin: 0;
+  }
+
+  main>.filtros {
+    grid-column: 2 / -1;
+    grid-row: 1;
+    justify-self: end;
+    margin: 0;
+  }
+
+  .filtros select {
+    min-height: 36px;
+  }
+
+  main:has(> .filtros)>#vitrine {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  main:has(> .filtros)>.carrinho {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: end;
+    margin: 0;
+  }
+}
+
+@media (max-width: 379px) {
+  .filtros {
+    grid-template-columns: 1fr;
+  }
+}
+
+header:has(> .carrinho) {
+  position: relative;
+}
+
+header>.carrinho {
+  width: min(100%, 340px);
+  margin: 0 0 16px;
+  text-align: left;
+}
+
+header>.carrinho:not([open]) {
+  width: fit-content;
+}
+
+header>.carrinho p {
+  margin: 12px 0;
+  font-size: 0.9rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+header>.carrinho[open] {
+  box-shadow: 0 8px 24px #432d331a;
+}
+
+@media (min-width: 800px) {
+  header>.carrinho {
+    position: absolute;
+    top: 20px;
+    left: 24px;
+    z-index: 2;
+    margin: 0;
+  }
+}
+
+#carrinho-itens button {
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+}
+
+.carrinho-peca {
+  display: flex;
+  flex: 1 1 150px;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.carrinho-foto {
+  display: block;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 15%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.painel-peca {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+
+.painel-foto {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-radius: 15%;
+  background: var(--rosa-claro);
+  object-fit: cover;
+}
+
+.painel-peca {
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.painel-peca > form {
+  justify-self: end;
+  margin: 0;
+}
+
+.painel-peca > form > button {
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+#vitrine .carrossel-peca {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+#vitrine .carrossel-peca .foto-peca {
+  margin-bottom: 0;
+}
+
+#vitrine .carrossel-controles {
+  position: absolute;
+  inset: auto 8px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+#vitrine .carrossel-controles button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--branco);
+  border-radius: 8px;
+  background: var(--vinho);
+  color: var(--branco);
+  font: 1.3rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+#vitrine .carrossel-controles button:hover {
+  background: var(--vinho-escuro);
+}
+
+#vitrine .carrossel-controles span {
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--rosa-claro);
+  color: var(--vinho-escuro);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#vitrine .carrossel-peca {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--rosa-claro);
+}
+
+#vitrine .carrossel-peca .foto-peca {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+#vitrine .carrossel-controles {
+  z-index: 1;
+}

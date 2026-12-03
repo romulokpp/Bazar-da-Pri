@@ -1,0 +1,16 @@
+# Dependências instaladas pelo npm
+/node_modules/
+
+# Fotos enviadas pelo painel
+/fotos/
+
+# Configurações locais e credenciais
+.env
+.env.*
+!.env.example
+
+# Configurações locais do VS Code
+/.vscode/
+
+# Logs do npm
+npm-debug.log*

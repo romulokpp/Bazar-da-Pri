@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bazar da Pri | Moda feminina</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <header>
+    <details id="carrinho" class="carrinho" hidden>
+      <summary>Meu carrinho (<span id="carrinho-quantidade">0</span>)</summary>
+
+      <p id="carrinho-aviso" role="status"></p>
+      <ul id="carrinho-itens"></ul>
+
+      <p><strong>Total:</strong> <span id="carrinho-total">R$ 0,00</span></p>
+
+      <button id="carrinho-enviar" type="button" disabled>
+        Enviar pelo WhatsApp
+      </button>
+    </details>
+    <p>Moda feminina</p>
+    <h1>Bazar da Pri</h1>
+  </header>
+
+  <main>
+    <h2>Peças disponíveis</h2>
+    <div class="filtros">
+      <label for="filtro-tipo">
+        Tipo de peça
+        <select id="filtro-tipo">
+          <option value="">Todos os tipos</option>
+        </select>
+      </label>
+
+      <label for="filtro-tamanho">
+        Tamanho
+        <select id="filtro-tamanho">
+          <option value="">Todos os tamanhos</option>
+        </select>
+      </label>
+    </div>
+    <div id="vitrine">Carregando peças…</div>
+    <script src="/vitrine.js" defer></script>
+  </main>
+
+  <footer class="rodape-contato">
+    <h2>Converse com a Pri</h2>
+    <p>Gostou de uma peça? Fale com a Pri para combinar o pagamento e a entrega.</p>
+
+    <address class="dados-contato">
+      <p>
+        <strong>Telefone:</strong>
+        <a href="tel:+5547996173661">(47) 99617-3661</a>
+      </p>
+      <p><strong>Cidade:</strong> Navegantes – SC</p>
+    </address>
+  </footer>
+</body>
+
+</html>

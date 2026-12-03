@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel da Pri | Bazar da Pri</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Painel da Pri</h1>
+    <a href="/">Ver vitrine</a>
+  </header>
+
+  <main>
+    <form action="/painel/sair" method="post">
+      <input type="hidden" name="_csrf" value="{{csrf}}">
+      <button type="submit">Sair</button>
+    </form>
+
+    <h2>Cadastrar peça</h2>
+    <p role="status">{{aviso}}</p>
+
+    <form action="/painel/cadastrar" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="_csrf" value="{{csrf}}">
+
+      <p>
+        <label for="nome-peca">Nome</label>
+        <input id="nome-peca" name="nome" maxlength="120" required>
+      </p>
+
+      <p>
+        <label for="tipo-peca">Tipo</label>
+        <input id="tipo-peca" name="tipo" placeholder="Vestido" maxlength="60" required>
+      </p>
+
+      <p>
+        <label for="tamanho-peca">Tamanho</label>
+        <input id="tamanho-peca" name="tamanho" placeholder="M ou 40" maxlength="20" required>
+      </p>
+
+      <p>
+        <label for="preco-peca">Preço em reais</label>
+        <input id="preco-peca" name="preco" inputmode="decimal"
+               placeholder="55,00" maxlength="11" required>
+      </p>
+
+      <p>
+        <label for="fotos-peca">Fotos da peça</label>
+        <input id="fotos-peca" name="foto" type="file"
+               accept="image/jpeg,image/png,image/webp"
+               multiple required>
+        <small>A primeira foto será a capa da peça.</small>
+      </p>
+
+      <div id="previa-fotos" class="previa-fotos" hidden>
+        <img id="previa-foto" alt="Prévia da foto selecionada">
+
+        <div class="controles-fotos">
+          <button id="previa-anterior" type="button">Anterior</button>
+          <span id="previa-contador" aria-live="polite"></span>
+          <button id="previa-proxima" type="button">Próxima</button>
+        </div>
+      </div>
+
+      <button type="submit">Cadastrar peça</button>
+    </form>
+
+    <h2>Peças cadastradas</h2>
+    <ul>
+      {{lista}}
+    </ul>
+  </main>
+  <script src="/painel/previa-fotos.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar | Bazar da Pri</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <header>
+    <h1>Painel da Pri</h1>
+    <a href="/">Voltar à vitrine</a>
+  </header>
+
+  <main>
+    <h2>Entrar</h2>
+    <p role="status">{{aviso}}</p>
+
+    <form action="/painel/entrar" method="post">
+      <input type="hidden" name="_csrf" value="{{csrf}}">
+
+      <p>
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="username" maxlength="254" required>
+      </p>
+
+      <p>
+        <label for="senha">Senha</label>
+        <input id="senha" name="senha" type="password" autocomplete="current-password" maxlength="128" required>
+      </p>
+
+      <button type="submit">Entrar</button>
+    </form>
+  </main>
+</body>
+
+</html>
