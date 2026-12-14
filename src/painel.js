@@ -176,7 +176,7 @@ painel.get("/", exigirLogin, async (req, res) => {
   const aviso = req.session.aviso || "";
   delete req.session.aviso;
 
-  const html = await readFile(path.join(__dirname,"..", "views", "painel.html"), "utf8");
+  const html = await readFile(path.join(__dirname, "..", "views", "painel.html"), "utf8");
 
   res.set("Cache-Control", "no-store").send(
     html
@@ -194,6 +194,15 @@ painel.post("/cadastrar", exigirLogin, receberFoto, conferirToken, async (req, r
   const tipo = ler("tipo");
   const tamanho = ler("tamanho").toUpperCase();
   const preco = ler("preco").replace(",", ".");
+  const descricao = ler("descricao");
+  const marca = ler("marca");
+  const estadoUso = ler("estado_uso");
+
+  if (marca.length > 100 || estadoUso.length > 60) {
+    req.session.aviso = "A marca pode ter até 100 caracteres e o estado de uso até 60.";
+    return res.redirect(303, "/painel");
+  }
+
 
   if (
     !nome || nome.length > 120 ||
@@ -215,9 +224,19 @@ painel.post("/cadastrar", exigirLogin, receberFoto, conferirToken, async (req, r
 
     try {
       await banco.execute(
-        `INSERT INTO pecas (nome, tipo, tamanho, preco, foto, fotos)
-         VALUES (?, ?, ?, ?, ?, ?)`,
-        [nome, tipo, tamanho, preco, fotos[0], JSON.stringify(fotos)]
+        `INSERT INTO pecas (nome, tipo, tamanho, preco, foto, fotos, descricao, marca, estado_uso)
+   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          nome,
+          tipo,
+          tamanho,
+          preco,
+          fotos[0],
+          JSON.stringify(fotos),
+          descricao || null,
+          marca || null,
+          estadoUso || null
+        ]
       );
     } catch (erro) {
       if (erro.sqlState) await removerFotos(fotos);

@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Painel da Pri | Bazar da Pri</title>
   <link rel="stylesheet" href="/style.css">
 </head>
+
 <body>
   <header>
     <h1>Painel da Pri</h1>
@@ -36,20 +38,33 @@
 
       <p>
         <label for="tamanho-peca">Tamanho</label>
-        <input id="tamanho-peca" name="tamanho" placeholder="M ou 40" maxlength="20" required>
+        <input id="tamanho-peca" name="tamanho" placeholder="" maxlength="20" required>
       </p>
 
       <p>
         <label for="preco-peca">Preço em reais</label>
-        <input id="preco-peca" name="preco" inputmode="decimal"
-               placeholder="55,00" maxlength="11" required>
+        <input id="preco-peca" name="preco" inputmode="decimal" placeholder="55,00" maxlength="11" required>
+      </p>
+
+      <p>
+        <label for="marca-peca">Marca</label>
+        <input id="marca-peca" name="marca" maxlength="100" placeholder="">
+      </p>
+
+      <p>
+        <label for="estado-uso-peca">Estado de uso</label>
+        <input id="estado-uso-peca" name="estado_uso" maxlength="60" placeholder="">
+
+      </p>
+      <p class="campo-observacoes">
+        <label for="descricao-peca">Observações</label>
+        <textarea id="descricao-peca" name="descricao" rows="3" maxlength="1000"
+          placeholder="Observações sobre a peça..."></textarea>
       </p>
 
       <p>
         <label for="fotos-peca">Fotos da peça</label>
-        <input id="fotos-peca" name="foto" type="file"
-               accept="image/jpeg,image/png,image/webp"
-               multiple required>
+        <input id="fotos-peca" name="foto" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
         <small>A primeira foto será a capa da peça.</small>
       </p>
 
@@ -73,4 +88,5 @@
   </main>
   <script src="/painel/previa-fotos.js" defer></script>
 </body>
+
 </html>

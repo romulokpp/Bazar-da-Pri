@@ -629,3 +629,186 @@ header>.carrinho[open] {
 #vitrine .carrossel-controles {
   z-index: 1;
 }
+
+#previa-fotos {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+#previa-foto {
+  display: block;
+  width: min(100%, 320px);
+  height: auto;
+  max-height: 240px;
+  aspect-ratio: 4 / 3;
+  margin: 0 auto 12px;
+  border-radius: 8px;
+  background: var(--rosa-claro, #f8eff1);
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Cartões e nome clicável na vitrine */
+#vitrine > article {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  cursor: pointer;
+}
+
+#vitrine .abrir-detalhes {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+#vitrine .abrir-detalhes:hover {
+  color: var(--vinho);
+  text-decoration: underline;
+}
+
+/* Janela de detalhes */
+#detalhes-peca {
+  width: min(calc(100% - 32px), 640px);
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: clamp(16px, 4vw, 24px);
+  overflow-y: auto;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  background: var(--branco);
+  color: var(--texto);
+  box-shadow: 0 16px 48px #432d3333;
+}
+
+#detalhes-peca::backdrop {
+  background: #29171f99;
+}
+
+#detalhes-peca > form {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+#detalhes-peca > form > button {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--borda-campo);
+  border-radius: 8px;
+  background: var(--rosa-claro);
+  color: var(--vinho-escuro);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Carrossel dentro dos detalhes */
+#detalhe-galeria .carrossel-peca {
+  position: relative;
+  height: clamp(180px, 52dvh, 440px);
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--rosa-claro);
+}
+
+#detalhe-galeria .foto-peca {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+  object-position: center;
+}
+
+#detalhe-galeria .carrossel-controles {
+  position: absolute;
+  inset: auto 10px 10px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#detalhe-galeria .carrossel-controles button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--branco);
+  border-radius: 8px;
+  background: var(--vinho);
+  color: var(--branco);
+  font: 1.4rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+#detalhe-galeria .carrossel-controles button:hover {
+  background: var(--vinho-escuro);
+}
+
+#detalhe-galeria .carrossel-controles span {
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--branco);
+  color: var(--vinho-escuro);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+#detalhe-descricao {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#vitrine article > .abrir-detalhes {
+  width: 100%;
+  min-height: 40px;
+  margin: auto 0 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--borda-campo);
+  border-radius: 8px;
+  background: var(--branco);
+  color: var(--vinho-escuro);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+#vitrine article > .abrir-detalhes:hover {
+  background: var(--rosa-claro);
+  text-decoration: none;
+}
+
+#vitrine article > .abrir-detalhes + .botao-whatsapp {
+  margin-top: 0;
+}
+
+form[action="/painel/cadastrar"] > p:has(textarea[name="descricao"]) {
+  grid-column: 1 / -1;
+}
+
+form[action="/painel/cadastrar"] textarea[name="descricao"] {
+  display: block;
+  width: 100%;
+  min-height: 96px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--borda-campo);
+  border-radius: 8px;
+  background: var(--fundo);
+  color: var(--texto);
+  font: inherit;
+  resize: vertical;
+}
+
+form[action="/painel/cadastrar"] textarea[name="descricao"]:focus-visible {
+  outline: 2px solid var(--vinho);
+  outline-offset: 3px;
+}

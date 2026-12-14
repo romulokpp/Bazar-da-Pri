@@ -11,8 +11,8 @@ const upload = multer({
   limits: {
     fileSize: 12 * 1024 * 1024,
     files: maximoFotos,
-    fields: 5,
-    fieldSize: 1024
+    fields: 8,
+    fieldSize: 4096
   }
 }).array("foto", maximoFotos);
 

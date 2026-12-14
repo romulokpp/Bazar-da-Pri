@@ -19,7 +19,7 @@ app.get("/vitrine.js", (req, res) => {
 app.get("/api/pecas", async (req, res) => {
   try {
     const [pecas] = await banco.query(
-      "SELECT id, nome, tipo, tamanho, preco, foto, fotos FROM pecas ORDER BY id DESC"
+      "SELECT id, nome, tipo, tamanho, preco, foto, fotos, descricao, marca, estado_uso FROM pecas ORDER BY id DESC"
     );
 
     res.json(pecas);

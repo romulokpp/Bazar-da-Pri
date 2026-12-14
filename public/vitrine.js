@@ -187,6 +187,25 @@ function criarGaleria(peca) {
   return galeria;
 }
 
+function abrirDetalhes(peca) {
+  const janela = document.getElementById("detalhes-peca");
+  const descricao = document.getElementById("detalhe-descricao");
+
+  document.getElementById("detalhe-nome").textContent = peca.nome;
+  document.getElementById("detalhe-tamanho").textContent = `Tamanho ${peca.tamanho}`;
+  document.getElementById("detalhe-preco").textContent = moeda.format(peca.preco);
+
+  document.getElementById("detalhe-galeria")
+    .replaceChildren(criarGaleria(peca));
+
+  descricao.textContent = typeof peca.descricao === "string"
+    ? peca.descricao.trim()
+    : "";
+  descricao.hidden = !descricao.textContent;
+
+  janela.showModal();
+}
+
 function mostrarPecas() {
   vitrine.replaceChildren();
 
@@ -216,6 +235,14 @@ function mostrarPecas() {
     const nome = document.createElement("h3");
     nome.textContent = peca.nome;
 
+    const verDetalhes = document.createElement("button");
+    verDetalhes.type = "button";
+    verDetalhes.className = "abrir-detalhes";
+    verDetalhes.textContent = "Mais informações";
+    verDetalhes.setAttribute("aria-label", `Mais informações sobre ${peca.nome}`);
+    verDetalhes.setAttribute("aria-haspopup", "dialog");
+    verDetalhes.addEventListener("click", () => abrirDetalhes(peca));
+
     const tamanho = document.createElement("p");
     tamanho.textContent = `Tamanho ${peca.tamanho}`;
 
@@ -234,7 +261,22 @@ function mostrarPecas() {
       avisoCarrinho.textContent = `${peca.nome} entrou no carrinho.`;
     });
 
-    cartao.append(galeria, nome, tamanho, preco, adicionar);
+    cartao.append(galeria, nome, tamanho);
+
+    const campos = [
+      ["Marca", peca.marca],
+      ["Estado de uso", peca.estado_uso]
+    ];
+
+    for (const [rotulo, valor] of campos) {
+      if (!valor) continue;
+
+      const linha = document.createElement("p");
+      linha.textContent = `${rotulo}: ${valor}`;
+      cartao.append(linha);
+    }
+
+    cartao.append(preco, verDetalhes, adicionar);
     vitrine.append(cartao);
   }
 }
